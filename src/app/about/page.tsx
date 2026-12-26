@@ -11,7 +11,8 @@ import CTA from "@/components/shared/CTA";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us: 24/7 Gym and Snooker Club in H-13 Islamabad",
+  alternates: { canonical: "/about" },
   description:
     "Club X is a 24/7 gym, snooker floor and games lounge in U Tower, H-13 Islamabad — opposite NUST Gate 2. Here is what we stand for.",
 };
@@ -53,7 +54,7 @@ const STORY = [
   {
     year: "Today",
     t: "A club that never closes",
-    d: "The doors are open 24/7, there is a ladies timing every day from 11 AM to 3 PM, and the snooker tables are back and busy. That is the part we would not trade.",
+    d: "The doors are open 24/7, there is a ladies timing every day from 11 AM to 3 PM, and the snooker tables are busy at all hours. That is the part we would not trade.",
   },
 ];
 

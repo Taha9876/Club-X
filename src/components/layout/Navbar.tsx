@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/lib/site";
+import { nav, site, wa } from "@/lib/site";
 import Logo from "@/components/ui/Logo";
 
 export default function Navbar() {
@@ -79,12 +79,14 @@ export default function Navbar() {
             >
               {site.phone}
             </a>
-            <Link
-              href="/membership"
+            <a
+              href={wa("Hi Club X, I want to join the gym. What are the current plans and rates?")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden bg-brand px-5 py-3 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-bright sm:block clip-corner-sm"
             >
               Join Now
-            </Link>
+            </a>
 
             <button
               type="button"
@@ -132,7 +134,7 @@ export default function Navbar() {
                   pathname === item.href ? "text-brand" : "text-chalk hover:text-brand"
                 }`}
               >
-                <span className="font-sans text-[0.6rem] tracking-[0.2em] text-muted-2">
+                <span className="font-sans text-xs tracking-[0.2em] text-muted-2">
                   0{i + 1}
                 </span>
                 {item.label}

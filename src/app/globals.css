@@ -10,7 +10,7 @@
   --color-line-2: #33333d;
   --color-chalk: #f4f4f5;
   --color-muted: #a1a1aa;
-  --color-muted-2: #6f6f7b;
+  --color-muted-2: #9a9aa5;
   --color-brand: #e10f21;
   --color-brand-bright: #ff2a38;
   --color-brand-deep: #8e0713;
@@ -79,7 +79,7 @@ body {
 }
 
 @utility eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   font-weight: 600;

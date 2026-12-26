@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { wa } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 
@@ -31,7 +31,7 @@ export default function LadiesTiming() {
             afternoon.
           </p>
           <div className="mt-7">
-            <Button href={site.whatsapp} external variant="outline">
+            <Button href={wa("Hi Club X, I want to ask about ladies timing (11 AM to 3 PM).")} external variant="outline">
               Ask on WhatsApp
             </Button>
           </div>

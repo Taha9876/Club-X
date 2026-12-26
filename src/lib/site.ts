@@ -5,7 +5,6 @@ import venueShop from "@/assets/venue-shop.jpg";
 import venueEntrance from "@/assets/venue-entrance.jpg";
 import trainerLift from "@/assets/trainer-lift.jpg";
 import trainerDumbbells from "@/assets/trainer-dumbbells.jpg";
-import post01 from "@/assets/post-01.jpg";
 import post04 from "@/assets/post-04.jpg";
 import post05 from "@/assets/post-05.jpg";
 import post06 from "@/assets/post-06.jpg";
@@ -16,11 +15,15 @@ import post07 from "@/assets/post-07.jpg";
  *
  * Address, phone, socials, opening hours, the reviews and
  * every photograph come from Club X's own Instagram (@clubx_isb) and its public
- * Google listing. Anything marked PLACEHOLDER below is illustrative copy that
- * should be replaced with the club's real numbers before going live.
+ * Google listing. Membership prices are not published: every plan sends the
+ * visitor to WhatsApp to ask for the current rate.
  */
 
 const whatsappNumber = "923398940004";
+
+/** WhatsApp chat link with a message already typed, so staff know what the visitor wants. */
+export const wa = (message: string) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const site = {
   name: "Club X",
@@ -35,8 +38,9 @@ export const site = {
   phone: "+92 339 894 0004",
   phoneHref: "tel:+923398940004",
   whatsappNumber,
-  whatsapp: `https://wa.me/${whatsappNumber}`,
-  email: "info@clubx.pk",
+  whatsapp: wa("Hi Club X, I have a question."),
+  url: "https://clubxh13.com",
+  email: "info@clubxh13.com",
   mapsQuery: "Club X Gym & Snooker U Tower H-13 Islamabad",
   socials: {
     instagram: "https://www.instagram.com/clubx_isb/",
@@ -73,8 +77,9 @@ export type Facility = {
   kicker: string;
   blurb: string;
   points: string[];
-  image: StaticImageData;
-  imageAlt: string;
+  /** Left out where no real photo exists yet; a drawn panel is shown instead. */
+  image?: StaticImageData;
+  imageAlt?: string;
   /** Focal point for crops, as a Tailwind object-position class. */
   imageClass?: string;
 };
@@ -93,7 +98,7 @@ export const facilities: Facility[] = [
       "Open 24 / 7",
     ],
     image: trainerLift,
-    imageAlt: "Deadlift on the Club X gym floor",
+    imageAlt: "Deadlift training in a Club X shirt",
   },
   {
     slug: "personal-training",
@@ -108,7 +113,7 @@ export const facilities: Facility[] = [
       "Programme built around you",
     ],
     image: trainerDumbbells,
-    imageAlt: "Dumbbell training at Club X",
+    imageAlt: "Dumbbell curls in a Club X shirt",
   },
   {
     slug: "snooker",
@@ -119,12 +124,11 @@ export const facilities: Facility[] = [
     points: [
       "Well-lit snooker tables",
       "Tables kept in great shape",
-      "Walk in, no membership needed",
+      "Charged per table, separate from gym plans",
       "Open 24 / 7",
     ],
-    image: post01,
-    imageAlt: "Club X Snooker — now open",
-    imageClass: "object-[50%_72%]",
+    // No real photo of the snooker tables yet, so the card shows a drawn table.
+    // Swap in a photo of the Club X tables when the club sends one.
   },
   {
     slug: "games",
@@ -163,12 +167,14 @@ export const facilities: Facility[] = [
   },
 ];
 
-/** PLACEHOLDER PRICING — replace with Club X's live rate card before launch. */
+/**
+ * Gym plans. Prices are left off on purpose: each "Ask for rates" button opens
+ * WhatsApp with the plan name typed in. Add a `price` here only once the club
+ * confirms its current rate card.
+ */
 export const plans = [
   {
     name: "Monthly",
-    price: "5,000",
-    period: "/ month",
     tagline: "No commitment. Train month to month.",
     features: [
       "Full gym floor access",
@@ -180,35 +186,35 @@ export const plans = [
   },
   {
     name: "Quarterly",
-    price: "12,000",
-    period: "/ 3 months",
-    tagline: "Our most popular plan — best value per month.",
+    tagline: "Three months of training in one go.",
     features: [
       "Everything in Monthly",
-      "Three months at a lower rate",
-      "Personal training available",
-      "Snooker, pool & PS4 on site",
+      "Three months, paid once",
+      "Personal training available (extra)",
+      "Ask about current offers",
     ],
     featured: true,
   },
   {
     name: "Annual",
-    price: "40,000",
-    period: "/ year",
-    tagline: "Full access, all year, at the lowest rate.",
+    tagline: "Full access, all year round.",
     features: [
-      "Everything in Quarterly",
-      "Lowest rate per month",
+      "Everything in Monthly",
       "A full year, any hour",
+      "One payment for the year",
       "Ask about personal training offers",
     ],
     featured: false,
   },
 ];
 
+/** Shown next to the plans: what a gym plan does not cover. */
+export const planNote =
+  "Gym plans cover the gym floor only. Snooker is charged separately, per table, and personal training is booked on top of a plan.";
+
 export const addOns = [
-  { name: "Personal Training", detail: "1-to-1 sessions with Club X's trainer, Abdul Hadi." },
-  { name: "Snooker", detail: "Pay-as-you-play tables, open to everyone, 24 / 7." },
+  { name: "Personal Training", detail: "1-to-1 sessions with Club X's trainer, Abdul Hadi. Paid on top of a plan." },
+  { name: "Snooker", detail: "Not part of gym plans. Charged per table, open to everyone, 24 / 7." },
   { name: "Pool, Foosball & PS4", detail: "The games lounge — bring friends, no membership needed." },
   { name: "Ladies Timing", detail: "A dedicated ladies slot every day, 11 AM – 3 PM." },
 ];
@@ -256,13 +262,12 @@ export const testimonials = [
 export type GalleryItem = {
   src: StaticImageData;
   alt: string;
-  tag: "Venue" | "Training" | "Snooker";
+  tag: "Venue" | "Training";
 };
 
 /** Club X's own photos and posts — the venue shot plus the official feed. */
 export const gallery: GalleryItem[] = [
   { src: venue, alt: "The Club X lounge — pool, foosball, the entrance and the shop", tag: "Venue" },
-  { src: post01, alt: "Club X Snooker is back — now open", tag: "Snooker" },
   { src: venueGames, alt: "Pool table and foosball table in the lounge", tag: "Venue" },
   { src: post04, alt: "The only bad workout is the one that didn't happen", tag: "Training" },
   { src: venueEntrance, alt: "The Club X entrance at U Tower", tag: "Venue" },
@@ -287,14 +292,14 @@ export const faqs = [
   },
   {
     q: "Can I play snooker without a gym membership?",
-    a: "Absolutely. The snooker floor, pool, foosball and PS4 are open to everyone — you do not need a gym membership to play.",
+    a: "Yes. The snooker floor, pool, foosball and PS4 are open to everyone, with or without a gym membership. Snooker is charged per table and is not included in gym plans.",
   },
   {
     q: "Do you offer personal training?",
     a: "We do. Club X's trainer, Abdul Hadi, takes one-to-one clients — message us on WhatsApp to book a session.",
   },
   {
-    q: "How do I join or ask about rates?",
-    a: "Message us on WhatsApp, call the desk or just walk in — we will take you through the current packages and get you started.",
+    q: "How much is a membership?",
+    a: "Message us on WhatsApp or call the desk for the current monthly, quarterly and annual rates and any running offers. You can also just walk in and we will take you through them.",
   },
 ];

@@ -9,20 +9,21 @@ import Accordion from "@/components/ui/Accordion";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Membership",
+  title: "Gym Membership Plans in H-13 Islamabad",
   description:
-    "Gym memberships at Club X, H-13 Islamabad — 24/7 access, ladies timing 11 AM – 3 PM, personal training, plus snooker and games on site.",
+    "Monthly, quarterly and annual gym plans at Club X, H-13 Islamabad, opposite NUST Gate 2. 24/7 access and daily ladies timing. Ask for current rates on WhatsApp.",
+  alternates: { canonical: "/membership" },
 };
 
 const INCLUDED = [
   { t: "24 / 7 access", d: "Train at any hour — the gym floor never closes." },
   { t: "Ladies timing", d: "A dedicated ladies slot every day from 11 AM to 3 PM." },
   { t: "Personal training", d: "One-to-one sessions available with Club X's trainer, Abdul Hadi." },
-  { t: "More than a gym", d: "Snooker, pool, foosball, PS4 and a shop under the same roof." },
+  { t: "More than a gym", d: "Snooker, pool, foosball, PS4 and a shop under the same roof, paid separately from your plan." },
 ];
 
 const STEPS = [
-  { n: "01", t: "Walk in", d: "Drop by U Tower at any hour. No appointment required." },
+  { n: "01", t: "Message or walk in", d: "Send us a WhatsApp or drop by U Tower at any hour. No appointment required." },
   { n: "02", t: "Tour the floor", d: "See the equipment, meet the trainer, ask the awkward questions." },
   { n: "03", t: "Pick a plan", d: "Monthly, quarterly or annual — plus personal training if you want it." },
   { n: "04", t: "Start training", d: "Get set up on the floor and into your first session." },
@@ -33,11 +34,11 @@ export default function MembershipPage() {
     <>
       <PageHero
         eyebrow="Membership"
-        title="One card. The whole club."
-        description="Every Club X plan opens the full gym floor around the clock — with personal training, snooker and the games lounge all under the same roof."
+        title="Gym plans. Open 24/7."
+        description="Every Club X plan opens the full gym floor around the clock. Snooker is charged separately per table, and personal training is booked on top of a plan."
         meta={[
           { k: "Plans", v: "Monthly · Quarterly · Annual" },
-          { k: "Access", v: "24 / 7" },
+          { k: "Snooker", v: "Charged separately" },
           { k: "Ladies timing", v: "11 AM – 3 PM" },
         ]}
       />

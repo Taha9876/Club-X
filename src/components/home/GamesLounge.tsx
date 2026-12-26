@@ -4,6 +4,7 @@ import venueShop from "@/assets/venue-shop.jpg";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
+import { wa } from "@/lib/site";
 
 const GAMES = [
   { n: "01", t: "Pool", d: "A pool table in the lounge for quick racks between sets or after class." },
@@ -53,7 +54,7 @@ export default function GamesLounge() {
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-              <p className="absolute bottom-4 left-5 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-chalk">
+              <p className="absolute bottom-4 left-5 text-xs font-semibold uppercase tracking-[0.2em] text-chalk">
                 The lounge at Club X
               </p>
             </div>
@@ -103,7 +104,7 @@ export default function GamesLounge() {
               </p>
             </Reveal>
             <Reveal delay={0.12} className="mt-8">
-              <Button href="/contact" variant="outline">
+              <Button href={wa("Hi Club X, what do you have in stock at the shop?")} external variant="outline">
                 Ask what&apos;s in stock
               </Button>
             </Reveal>

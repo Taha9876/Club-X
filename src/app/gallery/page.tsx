@@ -7,7 +7,8 @@ import CTA from "@/components/shared/CTA";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Gallery: Inside the Club, H-13 Islamabad",
+  alternates: { canonical: "/gallery" },
   description:
     "Inside Club X, H-13 Islamabad — the lounge, the shop and the latest from the club's own feed.",
 };

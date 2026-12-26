@@ -1,4 +1,4 @@
-import { trainer } from "@/lib/site";
+import { trainer, wa } from "@/lib/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -16,8 +16,12 @@ export default function Trainers() {
             className="md:max-w-2xl"
           />
           <Reveal delay={0.1}>
-            <Button href="/contact" variant="outline">
-              Book a session
+            <Button
+              href={wa("Hi Club X, I want to book personal training. What is the rate per month or per session?")}
+              external
+              variant="outline"
+            >
+              Ask for PT rates
             </Button>
           </Reveal>
         </div>
@@ -56,7 +60,8 @@ export default function Trainers() {
 
             <Reveal delay={0.1}>
               <p className="mt-6 text-xs leading-relaxed text-muted-2">
-                Message us on WhatsApp to check availability and session rates.
+                Personal training is paid on top of a gym plan. Message us on WhatsApp for the
+                current rate and available slots.
               </p>
             </Reveal>
           </div>

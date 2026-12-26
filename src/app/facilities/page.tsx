@@ -8,16 +8,18 @@ import Trainers from "@/components/shared/Trainers";
 import LocationBlock from "@/components/shared/LocationBlock";
 import CTA from "@/components/shared/CTA";
 import { facilities } from "@/lib/site";
+import SnookerTable from "@/components/ui/SnookerTable";
 
 export const metadata: Metadata = {
-  title: "Facilities",
+  title: "Gym, Snooker and Pool in H-13 Islamabad",
   description:
-    "Gym floor, personal training, snooker, pool, foosball, PS4 and an in-house shop — everything inside Club X, H-13 Islamabad. Open 24/7, ladies timing 11 AM – 3 PM.",
+    "Gym floor, personal training, snooker, pool, foosball, PS4 and an in-house shop at Club X, opposite NUST Gate 2, H-13 Islamabad. Open 24/7, ladies timing 11 AM – 3 PM.",
+  alternates: { canonical: "/facilities" },
 };
 
 const DAY = [
   { time: "24 / 7", session: "Gym floor", note: "Open training, every hour of every day" },
-  { time: "24 / 7", session: "Snooker floor", note: "Walk in and rack up — no membership needed" },
+  { time: "24 / 7", session: "Snooker floor", note: "No membership needed; charged per table" },
   { time: "24 / 7", session: "Pool, foosball & PS4", note: "The games lounge, open with the club" },
   { time: "11 AM – 3 PM", session: "Ladies timing", note: "Dedicated ladies slot on the gym floor, daily" },
   { time: "By booking", session: "Personal training", note: "One-to-one sessions with Abdul Hadi" },
@@ -52,14 +54,18 @@ export default function FacilitiesPage() {
               >
                 <Reveal className={`relative lg:col-span-6 ${flipped ? "lg:order-2" : ""}`}>
                   <div className="group relative aspect-4/3 overflow-hidden border border-line clip-corner">
-                    <Image
-                      src={f.image}
-                      alt={f.imageAlt}
-                      fill
-                      placeholder="blur"
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className={`object-cover transition-[scale] duration-700 group-hover:scale-105 ${f.imageClass ?? ""}`}
-                    />
+                    {f.image ? (
+                      <Image
+                        src={f.image}
+                        alt={f.imageAlt ?? ""}
+                        fill
+                        placeholder="blur"
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        className={`object-cover transition-[scale] duration-700 group-hover:scale-105 ${f.imageClass ?? ""}`}
+                      />
+                    ) : (
+                      <SnookerTable className="absolute inset-0 h-full w-full" />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                     <span className="display absolute bottom-3 left-5 text-7xl text-outline-red opacity-80">
                       {f.kicker}
@@ -124,7 +130,7 @@ export default function FacilitiesPage() {
                   {["When", "What", "Good to know"].map((h) => (
                     <th
                       key={h}
-                      className="py-4 pr-6 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-muted-2"
+                      className="py-4 pr-6 text-xs font-semibold uppercase tracking-[0.22em] text-muted-2"
                     >
                       {h}
                     </th>

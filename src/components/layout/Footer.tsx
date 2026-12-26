@@ -35,7 +35,7 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-line px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-brand hover:text-white"
+                className="border border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-brand hover:text-white"
               >
                 {s.label}
               </a>

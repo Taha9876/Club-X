@@ -38,7 +38,7 @@ export default function PageHero({
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_60%,rgba(225,15,33,0.18),transparent_72%)]" />
 
       <div className="container-x relative">
-        <div className="fade flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-muted-2">
+        <div className="fade flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-2">
           <Link href="/" className="transition-colors hover:text-brand">
             Home
           </Link>
@@ -60,7 +60,7 @@ export default function PageHero({
             <div className="rise flex flex-wrap gap-px border border-line bg-line" style={delay(0.1)}>
               {meta.map((m) => (
                 <div key={m.k} className="flex-1 whitespace-nowrap bg-ink px-5 py-4">
-                  <p className="text-[0.58rem] uppercase tracking-[0.22em] text-muted-2">{m.k}</p>
+                  <p className="text-xs uppercase tracking-[0.22em] text-muted-2">{m.k}</p>
                   <p className="mt-1.5 text-sm text-chalk">{m.v}</p>
                 </div>
               ))}

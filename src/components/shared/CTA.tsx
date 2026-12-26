@@ -1,6 +1,6 @@
 import Image from "next/image";
 import venue from "@/assets/venue.jpg";
-import { site } from "@/lib/site";
+import { site, wa } from "@/lib/site";
 import SplitHeading from "@/components/ui/SplitHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -42,7 +42,7 @@ export default function CTA() {
         </Reveal>
 
         <Reveal delay={0.18} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Button href={site.whatsapp} external>
+          <Button href={wa("Hi Club X, I would like to visit and see the gym.")} external>
             Message on WhatsApp
           </Button>
           <Button href={site.phoneHref} variant="outline">

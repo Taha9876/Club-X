@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { plans, addOns } from "@/lib/site";
+import { plans, addOns, planNote, wa, site } from "@/lib/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 
@@ -16,7 +15,7 @@ export default function Pricing({ showAddOns = true }: { showAddOns?: boolean })
         <SectionHeading
           eyebrow="Membership"
           title="Pick a plan. Show up."
-          description="Every plan opens the full gym floor, 24 hours a day. Message us on WhatsApp for the current packages and any running offers."
+          description="Every plan opens the full gym floor, 24 hours a day. Tap a plan to ask for its current rate on WhatsApp, or call the desk."
           align="center"
         />
 
@@ -30,20 +29,8 @@ export default function Pricing({ showAddOns = true }: { showAddOns?: boolean })
                   : "border-line bg-ink-2 hover:border-line-2"
               }`}
             >
-              {plan.featured && (
-                <span className="absolute right-0 top-0 bg-brand px-4 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white">
-                  Most picked
-                </span>
-              )}
-
               <h3 className="display text-3xl">{plan.name}</h3>
               <p className="mt-2 text-sm text-muted">{plan.tagline}</p>
-
-              <div className="mt-8 flex items-end gap-2">
-                <span className="text-sm text-muted-2">PKR</span>
-                <span className="display text-6xl leading-none text-chalk">{plan.price}</span>
-                <span className="pb-1.5 text-sm text-muted-2">{plan.period}</span>
-              </div>
 
               <span className="mt-8 block h-px w-full bg-line" />
 
@@ -60,8 +47,10 @@ export default function Pricing({ showAddOns = true }: { showAddOns?: boolean })
                 ))}
               </ul>
 
-              <Link
-                href="/contact"
+              <a
+                href={wa(`Hi Club X, I want to join the ${plan.name} plan. What is the current rate?`)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`group/btn relative mt-10 block overflow-hidden px-6 py-4 text-center text-[0.7rem] font-bold uppercase tracking-[0.22em] transition-colors clip-corner-sm ${
                   plan.featured
                     ? "bg-brand text-white"
@@ -73,16 +62,21 @@ export default function Pricing({ showAddOns = true }: { showAddOns?: boolean })
                     plan.featured ? "bg-black" : "bg-brand"
                   }`}
                 />
-                <span className="relative">Join {plan.name}</span>
-              </Link>
+                <span className="relative">Ask for {plan.name} rate</span>
+              </a>
             </article>
           ))}
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted-2">
-            Rates shown are placeholders for this build — confirm the current Club X rate card at
-            the front desk or over the phone before publishing.
+          <p className="mx-auto mt-10 max-w-2xl border border-line bg-ink-2 px-6 py-4 text-center text-sm leading-relaxed text-muted">
+            <span className="font-semibold text-chalk">What a plan covers:</span>{" "}
+            {planNote}{" "}
+            Prefer to talk?{" "}
+            <a href={site.phoneHref} className="text-brand hover:underline">
+              Call {site.phone}
+            </a>
+            .
           </p>
         </Reveal>
 

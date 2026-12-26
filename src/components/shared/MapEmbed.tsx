@@ -39,7 +39,7 @@ export default function MapEmbed() {
           <span className="relative inline-flex h-4 w-4 rounded-full bg-brand" />
         </span>
         <span className="display text-3xl sm:text-4xl">U Tower, H-13</span>
-        <span className="border border-line-2 px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-chalk transition-colors group-hover:border-brand group-hover:bg-brand clip-corner-sm">
+        <span className="border border-line-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-chalk transition-colors group-hover:border-brand group-hover:bg-brand clip-corner-sm">
           Show the map
         </span>
       </span>

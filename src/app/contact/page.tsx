@@ -9,7 +9,8 @@ import CTA from "@/components/shared/CTA";
 import { site, faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us: Opposite NUST Gate 2, H-13 Islamabad",
+  alternates: { canonical: "/contact" },
   description:
     "Visit Club X at U Tower, opposite NUST Gate 2, H-13 Islamabad — open 24/7. Call +92 339 894 0004 or message us on WhatsApp.",
 };
@@ -54,7 +55,7 @@ export default function ContactPage() {
                   rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="group bg-ink px-5 py-6 transition-colors duration-500 hover:bg-surface"
                 >
-                  <p className="text-[0.58rem] uppercase tracking-[0.22em] text-muted-2">{c.k}</p>
+                  <p className="text-xs uppercase tracking-[0.22em] text-muted-2">{c.k}</p>
                   <p className="mt-2 text-sm font-medium text-chalk transition-colors group-hover:text-brand">
                     {c.v}
                   </p>

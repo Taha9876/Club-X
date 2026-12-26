@@ -41,7 +41,7 @@ export default function GalleryGrid() {
               setFilter(tag);
               setLightbox(null);
             }}
-            className={`border px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 clip-corner-sm ${
+            className={`border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300 clip-corner-sm ${
               filter === tag
                 ? "border-brand bg-brand text-white"
                 : "border-line text-muted hover:border-line-2 hover:text-chalk"
@@ -74,7 +74,8 @@ export default function GalleryGrid() {
               sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className="object-cover transition-[scale] duration-700 group-hover:scale-105"
             />
-            <span className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-brand">
+            {/* Hidden on phones, where the tag would cover the poster's headline */}
+            <span className="absolute left-3 top-3 hidden bg-ink/85 sm:block px-2 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-brand">
               {item.tag}
             </span>
           </button>

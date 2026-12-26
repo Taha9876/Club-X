@@ -90,17 +90,23 @@ export default function Testimonials() {
             </div>
 
             {/* Progress ticks */}
-            <div className="mt-10 flex gap-2">
+            <div className="mt-8 flex gap-2">
               {testimonials.map((t, i) => (
                 <button
                   key={t.name}
                   type="button"
                   onClick={() => go(i)}
                   aria-label={`Show review ${i + 1}`}
-                  className={`h-[3px] flex-1 transition-colors duration-500 ${
-                    i === index ? "bg-brand" : "bg-line hover:bg-line-2"
-                  }`}
-                />
+                  aria-current={i === index}
+                  className="group/tick flex h-11 flex-1 items-center"
+                >
+                  {/* Thin bar to look at, 44px tall button to tap */}
+                  <span
+                    className={`block h-1 w-full transition-colors duration-500 ${
+                      i === index ? "bg-brand" : "bg-line-2 group-hover/tick:bg-muted-2"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

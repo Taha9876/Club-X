@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import RevealObserver from "@/components/layout/RevealObserver";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -23,11 +24,12 @@ const inter = Inter({
 const title = `${site.name} — 24/7 Gym, Snooker & Games in H-13 Islamabad`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clubx.pk"),
+  metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: `%s | ${site.name} H-13`,
+    template: `%s | ${site.name}`,
   },
+  alternates: { canonical: "/" },
   description: site.description,
   keywords: [
     "gym in H-13 Islamabad",
@@ -46,6 +48,46 @@ export const metadata: Metadata = {
     siteName: site.name,
   },
   robots: { index: true, follow: true },
+};
+
+/**
+ * Business details for Google (schema.org). Kept to what the site already
+ * states: address, phone, 24/7 hours and the club's social profiles.
+ */
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["SportsActivityLocation", "HealthClub"],
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  telephone: "+923398940004",
+  email: site.email,
+  image: `${site.url}/opengraph-image.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "B1 & B2, U Tower, Plot No. 02, Opposite NUST Gate 2",
+    addressLocality: "Islamabad",
+    addressRegion: "Islamabad Capital Territory",
+    addressCountry: "PK",
+  },
+  areaServed: "H-13, Islamabad",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "00:00",
+      closes: "23:59",
+    },
+  ],
+  sameAs: [site.socials.instagram, site.socials.facebook],
 };
 
 export const viewport: Viewport = {
@@ -70,10 +112,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ScrollProgress />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppFloat />
         <RevealObserver />
       </body>
     </html>

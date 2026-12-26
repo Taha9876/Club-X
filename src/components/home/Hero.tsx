@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import venue from "@/assets/venue.jpg";
-import { ladiesHours, site } from "@/lib/site";
+import { ladiesHours, site, wa } from "@/lib/site";
 import { LogoMark } from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import Marquee from "@/components/ui/Marquee";
@@ -34,7 +34,9 @@ export default function Hero() {
         priority
         placeholder="blur"
         sizes="100vw"
-        className="object-cover opacity-45"
+        // On a narrow phone crop, centring lands on the glass door, where the
+        // CLUB X sign reads backwards from inside. Keep the lounge in frame there.
+        className="object-cover object-[18%_50%] opacity-45 lg:object-center"
       />
       <div
         aria-hidden
@@ -84,7 +86,9 @@ export default function Hero() {
             </p>
 
             <div className="rise mt-8 flex flex-wrap items-center gap-3" style={delay(0.1)}>
-              <Button href="/membership">Start Training</Button>
+              <Button href={wa("Hi Club X, I want to start training. What are the current plans and rates?")} external>
+                Join on WhatsApp
+              </Button>
               <Button href="/facilities" variant="outline">
                 See what&apos;s inside
               </Button>
@@ -109,7 +113,7 @@ export default function Hero() {
         >
           {META.map((item) => (
             <div key={item.k} className="bg-ink/90 px-4 py-4">
-              <p className="text-[0.6rem] uppercase tracking-[0.22em] text-muted-2">{item.k}</p>
+              <p className="text-xs uppercase tracking-[0.22em] text-muted-2">{item.k}</p>
               <p className="mt-1.5 text-sm font-medium text-chalk">{item.v}</p>
             </div>
           ))}

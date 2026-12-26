@@ -38,7 +38,7 @@ export default function GalleryPreview() {
               className="object-cover transition-[scale] duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-            <figcaption className="absolute bottom-3 left-3 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-chalk">
+            <figcaption className="absolute bottom-3 left-3 text-xs font-semibold uppercase tracking-[0.2em] text-chalk">
               {lead.tag}
             </figcaption>
           </figure>
@@ -57,7 +57,7 @@ export default function GalleryPreview() {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-[scale] duration-700 group-hover:scale-105"
                 />
-                <figcaption className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-muted">
+                <figcaption className="absolute left-3 top-3 hidden bg-ink/85 sm:block px-2 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
                   {item.tag}
                 </figcaption>
               </figure>

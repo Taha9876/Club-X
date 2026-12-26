@@ -41,7 +41,6 @@ export default function ContactForm() {
     const next: Errors = {};
     if (values.name.trim().length < 2) next.name = "Tell us what to call you.";
     if (!/^[+0-9\s-]{7,}$/.test(values.phone.trim())) next.phone = "A reachable number, please.";
-    if (values.message.trim().length < 5) next.message = "A line or two is enough.";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -50,19 +49,17 @@ export default function ContactForm() {
     e.preventDefault();
     if (!validate()) return;
 
-    const text = encodeURIComponent(
-      [
-        `Hi Club X — I would like to know more.`,
-        ``,
-        `Name: ${values.name.trim()}`,
-        `Phone: ${values.phone.trim()}`,
-        `Interested in: ${values.interest}`,
-        ``,
-        values.message.trim(),
-      ].join("\n"),
-    );
+    const lines = [
+      `Hi Club X — I would like to know more.`,
+      ``,
+      `Name: ${values.name.trim()}`,
+      `Phone: ${values.phone.trim()}`,
+      `Interested in: ${values.interest}`,
+    ];
+    if (values.message.trim()) lines.push(``, values.message.trim());
+    const text = encodeURIComponent(lines.join("\n"));
 
-    setWebLink(`${site.whatsapp}?text=${text}`);
+    setWebLink(`https://wa.me/${site.whatsappNumber}?text=${text}`);
 
     /* The whatsapp:// scheme launches the installed app directly, skipping the
        wa.me interstitial page. It is a navigation the page never leaves. */
@@ -76,10 +73,16 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="eyebrow text-muted-2">Your name</span>
+          <span className="eyebrow text-muted-2">
+            Your name <span className="text-brand">*</span>
+          </span>
           <input
             type="text"
             name="name"
+            required
+            minLength={2}
+            aria-required="true"
+            aria-invalid={Boolean(errors.name)}
             autoComplete="name"
             value={values.name}
             onChange={set("name")}
@@ -90,10 +93,15 @@ export default function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="eyebrow text-muted-2">Phone</span>
+          <span className="eyebrow text-muted-2">
+            Phone <span className="text-brand">*</span>
+          </span>
           <input
             type="tel"
             name="phone"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(errors.phone)}
             autoComplete="tel"
             value={values.phone}
             onChange={set("phone")}
@@ -121,7 +129,7 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        <span className="eyebrow text-muted-2">Message</span>
+        <span className="eyebrow text-muted-2">Message (optional)</span>
         <textarea
           rows={5}
           name="message"
@@ -164,7 +172,7 @@ export default function ContactForm() {
       )}
 
       <p className="text-xs leading-relaxed text-muted-2">
-        This form opens the WhatsApp app with your details filled in — there is no server
+        <span className="text-brand">*</span> Required. This form opens the WhatsApp app with your details filled in — there is no server
         storing anything. Prefer to talk? Call{" "}
         <a href={site.phoneHref} className="text-brand hover:underline">
           {site.phone}
